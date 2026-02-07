@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magazine Website</title>
+
+<style>
+body{
+margin:0;
+font-family:Georgia,serif;
+background:#f2f2f2;
+}
+
+/* TOP BAR */
+.topbar{
+background:#222;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px;
+position:fixed;
+top:0;
+width:100%;
+z-index:1000;
+}
+
+.logo{font-style:italic;font-size:22px;}
+
+.right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.subscribe-btn{
+background:#f6dc7b;
+border:none;
+padding:10px 15px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.profile-icon img{
+width:34px;
+height:34px;
+border-radius:50%;
+}
+
+/* SIDE MENU */
+#menu{
+position:fixed;
+left:-260px;
+top:0;
+width:260px;
+height:100%;
+background:#111;
+color:white;
+padding-top:70px;
+transition:.3s;
+z-index:2000;
+}
+
+#menu p{
+padding:15px;
+border-bottom:1px solid #333;
+cursor:pointer;
+}
+
+#overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.6);
+display:none;
+z-index:1500;
+}
+
+/* HERO */
+.hero img{
+width:100%;
+height:420px;
+object-fit:cover;
+margin-top:70px;
+}
+
+/* SECTION */
+.section{
+background:white;
+padding:20px;
+margin-top:12px;
+}
+
+.section h2{font-size:28px;}
+.section p{font-size:19px;line-height:1.5;}
+
+/* SMALL IMAGE BLOCK */
+.feature{
+display:flex;
+gap:12px;
+margin-bottom:18px;
+}
+
+.feature img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:6px;
+}
+
+/* GRID IMAGES */
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.gallery img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:6px;
+}
+
+/* SUBSCRIBE */
+.subscribe-end{
+background:#222;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+/* FOOTER */
+.footer{
+background:#111;
+color:white;
+text-align:center;
+padding:30px;
+}
+<link rel="stylesheet" href="style.css>"
+</style>
+</head>
+
+<body>
+
+<!-- SIDE MENU -->
+<div id="menu">
+<p onclick="closeMenu()">Home</p>
+<p onclick="closeMenu()">Science</p>
+<p onclick="closeMenu()">History</p>
+<p onclick="closeMenu()">Smart News</p>
+<p onclick="closeMenu()">Travel</p>
+<p onclick="closeMenu()">Close ✖</p>
+</div>
+
+<div id="overlay" onclick="closeMenu()"></div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+
+<div onclick="openMenu()" style="font-size:22px;cursor:pointer;">☰</div>
+
+<div class="logo">Smithsonian magazine</div>
+
+<div class="right">
+<button class="subscribe-btn" onclick="goSubscribe()">Subscribe</button>
+<div class="profile-icon">
+<img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+</div>
+</div>
+
+</div>
+
+<!-- HERO IMAGE -->
+<div class="hero">
+<img src="https://th-thumbnailer.cdn-si-edu.com/fHKRiAYVLTBk46OKB5jOeK1pIW8=/750x500/filters:focal(1970x1116:1971x1117)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/27/3a/273a8296-6d2b-4dcc-a0cc-84cb7c488389/photo_2.jpg">
+</div>
+
+<!-- MAIN ARTICLE -->
+<div class="section">
+<h2>Seals Are Disappearing From the Dutch Coast</h2>
+<p>Scientists believe climate change and ocean pollution are causing major declines in marine wildlife.</p>
+<p>Advanced satellite tracking is helping researchers understand migration patterns.</p>
+</div>
+
+<!-- SMART NEWS -->
+<div class="section">
+<h2>Smart News</h2>
+
+<div class="feature">
+<img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400">
+<div>Ancient school slate discovered with children's drawings</div>
+</div>
+
+<div class="feature">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=400">
+<div>Scientists discover life beneath glaciers</div>
+</div>
+
+<div class="feature">
+<img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400">
+<div>Lost Renaissance painting resurfaces</div>
+</div>
+
+</div>
+
+<!-- PHOTO GALLERY -->
+<div class="section">
+<h2>More Photos & Stories</h2>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600">
+<img src="https://images.unsplash.com/photo-1768815021727-dbed2f7d6aed?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw2Nnx8fGVufDB8fHx8fA%3D%3D">
+<img src="https://images.unsplash.com/photo-1768425780577-dbb9de83171b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzMXx8fGVufDB8fHx8fA%3D%3D">
+</div>
+
+<p>
+These stunning visuals highlight nature, history, and innovation explored by our magazine.
+</p>
+
+</div>
+
+<!-- SUBSCRIBE -->
+<div id="subscribeSection" class="subscribe-end">
+<h2>Subscribe Now</h2>
+<p>Unlimited stories and monthly editions.</p>
+<button class="subscribe-btn">Start Subscription</button>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<p>Facebook | Instagram | X | YouTube</p>
+<small>© 2026 Smithsonian Magazine</small>
+</div>
+
+<script>
+function openMenu(){
+ document.getElementById("menu").style.left="0px";
+ document.getElementById("overlay").style.display="block";
+}
+
+function closeMenu(){
+ document.getElementById("menu").style.left="-260px";
+ document.getElementById("overlay").style.display="none";
+}
+
+function goSubscribe(){
+ document.getElementById("subscribeSection")
+ .scrollIntoView({behavior:"smooth"});
+}
+</script>
+<div>
+    <!-- BIG FOOTER -->
+
+<div class="footer-big">
+
+  <h1 class="footer-title">Smithsonian <span>magazine</span></h1>
+
+  <p class="follow">Follow Us</p>
+
+  <div class="icons">
+    <span>Facebook</span>
+    <span>Instagram</span>
+    <span>X</span>
+    <span>YouTube</span>
+  </div>
+
+  <h3>Explore</h3>
+  <p>Smart News</p>
+  <p>History</p>
+  <p>Science</p>
+  <p>Innovation</p>
+  <p>Arts & Culture</p>
+  <p>Travel</p>
+  <p>Podcast</p>
+  <p>Video</p>
+
+  <h3>Our Partners</h3>
+  <p>Smithsonian.com</p>
+  <p>Smithsonian Store</p>
+  <p>Smithsonian Journeys</p>
+  <p>Smithsonian Channel</p>
+  <p>Smithsonian Books</p>
+
+  <div class="footer-last">
+    <p>© 2026 Smithsonian Magazine</p>
+    <p>Privacy Statement</p>
+    <p>Cookie Policy</p>
+    <p>Terms of Use</p>
+    <p>Advertising Notice</p>
+    <p>Your Privacy Rights</p>
+  </div>
+
+</body>
+</html>
